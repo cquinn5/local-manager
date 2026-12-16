@@ -6,12 +6,13 @@
 
 ## Summary
 
-Implement a lightweight browser console as part of the Local Manager node. A
-dependency-free Python HTTP application will serve a static HTML/CSS/vanilla
-JavaScript console and a read-only JSON contract for managed-device and
-workflow state. The UI will distinguish no-device, current, stale, and
-unavailable states, and the server will bind only to an explicitly selected
-private-network interface.
+Implement a lightweight browser console as part of one Local Manager
+controller. A dependency-free Python HTTP application will serve a static
+HTML/CSS/vanilla JavaScript console and a read-only JSON contract for managed
+targets and workflow availability. Targets do not need Local Manager installed;
+the snapshot reports capabilities supplied by adjacent features. The UI will
+distinguish no-device, current, stale, and unavailable states, and the server
+will bind only to an explicitly selected private-network interface.
 
 Adjacent monitoring, discovery, container, deployment, and tunnel features
 remain outside this implementation. The console consumes adapters for the
@@ -38,9 +39,9 @@ state supplied by Local Manager feature adapters
 **Testing**: Python `unittest` for HTTP, adapter, freshness, and network-binding
 behavior; standard-browser end-to-end validation for console states
 
-**Target Platform**: Linux node on an operator's private IPv4 or IPv6 network
+**Target Platform**: Linux controller on an operator's private IPv4 or IPv6 network
 
-**Project Type**: Lightweight web application within the Local Manager node
+**Project Type**: Lightweight web application within the Local Manager controller
 
 **Performance Goals**: Console page and read-only snapshot should become
 available on a healthy local-network connection within the normal browser
@@ -50,8 +51,8 @@ first-load window; status aging is classified at a strict 10-second threshold
 single private interface address supplied or selected by Local Manager; no
 database, secret, or external network service dependency
 
-**Scale/Scope**: One operator and a small managed-device set; no roles,
-authorization model, or multi-user state
+**Scale/Scope**: One operator, one controller, and a small managed-target set;
+no roles, authorization model, or multi-user state
 
 ## Constitution Check
 
@@ -110,8 +111,9 @@ tests/
 **Structure Decision**: Use one lightweight application package with server,
 snapshot, freshness, and static browser modules. There is no persistence or
 separate frontend build. This matches the repository's absence of an existing
-application stack and keeps the feature implementation in one deployable node
-process.
+application stack and keeps the console and controller entry point in one
+deployable process; managed targets do not require a separate Local Manager
+installation.
 
 ## Complexity Tracking
 
@@ -123,12 +125,12 @@ and static browser assets.
 
 | Principle | Result | Post-Design Evidence |
 |-----------|--------|----------------------|
-| Specification before implementation | PASS | The plan preserves FR-001 through FR-010 and FRD/PRD traceability |
+| Specification before implementation | PASS | The plan preserves FR-001 through FR-010 and FRD/PRD traceability, including the controller and optional target-installation model |
 | Test-first delivery | PASS | The quickstart and contract define executable tests and acceptance states |
 | Small, reviewable changes | PASS | Scope is limited to console shell, snapshot adapter, and private binding |
 | Verification and observability | PASS | HTTP health, contract tests, browser states, and exposure validation are defined |
 | Reusable, maintainable structure | PASS | Server, snapshot, freshness, and static UI modules are separated |
 
-No unresolved design clarification remains. The status and device sources are
-explicitly deferred to their owning adjacent contracts, and the secure tunnel
-remains owned by FRD-007.
+No unresolved design clarification remains for the console slice. The status,
+device, and per-target capability sources are deferred to their owning adjacent
+contracts, and the secure tunnel remains owned by FRD-007.
