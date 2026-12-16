@@ -12,11 +12,11 @@
 
 **Parent FRD**: [FRD-001](../../docs/frds/FRD-001.md)
 
-**FRD revision reviewed**: 0.1.0
+**FRD revision reviewed**: 0.2.0
 
-**FRD requirement IDs**: FRD-001-R-001, FRD-001-R-002, FRD-001-R-003, FRD-001-R-004
+**FRD requirement IDs**: FRD-001-R-001, FRD-001-R-002, FRD-001-R-003, FRD-001-R-004, FRD-001-R-005
 
-**Applicable policy IDs**: PRD-001-BR-001, PRD-001-BR-002, PRD-001-BR-005, PRD-001-C-001, PRD-001-C-002, PRD-001-C-004, FRD-001-BR-001, FRD-001-C-001
+**Applicable policy IDs**: PRD-001-BR-001, PRD-001-BR-002, PRD-001-BR-005, PRD-001-BR-006, PRD-001-C-001, PRD-001-C-002, PRD-001-C-003, PRD-001-C-004, PRD-001-C-008, FRD-001-BR-001, FRD-001-C-001
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -75,8 +75,13 @@ and deployment workflows and that each device has a visible status.
    **When** the workflow is available,
    **Then** the operator is navigated to that workflow without using a separate
    tool.
+4. **Given** an enrolled target does not have Local Manager installed,
+   **When** the operator views the console,
+   **Then** the target remains visible and only workflows reported as available
+   by adjacent features are presented as available.
 
-**Traceability**: FRD-001-R-002, PRD-001-G-001.
+**Traceability**: FRD-001-R-002, FRD-001-R-005, PRD-001-G-001,
+PRD-001-BR-006, PRD-001-C-008.
 
 ---
 
@@ -173,7 +178,8 @@ PRD-001-C-001, FRD-001-C-001.
   PRD-001-C-002.
 - **FR-002**: The console MUST present a coherent shell with Local Manager
   orientation and navigation to available device, monitoring, container, and
-  deployment workflows. **Traceability**: FRD-001-R-002.
+  deployment workflows, reflecting the capabilities reported for managed
+  targets. **Traceability**: FRD-001-R-002, FRD-001-R-005, PRD-001-C-008.
 - **FR-003**: The console MUST distinguish an empty managed-device set from a
   device whose status is unavailable. **Traceability**: FRD-001-R-002,
   FRD-001-D-003.
@@ -195,8 +201,10 @@ PRD-001-C-001, FRD-001-C-001.
   FRD-001-C-001.
 - **FR-009**: The console MUST NOT create a direct public-internet exposure
   path. **Traceability**: FRD-001-R-004, PRD-001-BR-001, PRD-001-C-001.
-- **FR-010**: The console MUST run as part of a Local Manager node without
-  requiring a dedicated server. **Traceability**: PRD-001-C-004.
+- **FR-010**: The console MUST run as part of one Local Manager controller
+  without requiring a dedicated server or requiring Local Manager installation
+  on each managed target. **Traceability**: FRD-001-R-005, PRD-001-BR-006,
+  PRD-001-C-003, PRD-001-C-004.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -226,9 +234,10 @@ PRD-001-C-001, FRD-001-C-001.
   public-internet routes are blocked and remote access succeeds only through
   the configured secure-tunnel path. **Traceability**: FRD-001-R-004,
   PRD-001-BR-001, PRD-001-BR-002, PRD-001-C-001.
-- **SC-005**: The console can be operated as part of a Local Manager node on a
-  representative existing network device without requiring a dedicated server.
-  **Traceability**: PRD-001-C-004.
+- **SC-005**: The console can be operated as part of one Local Manager
+  controller on a representative existing network device without requiring a
+  dedicated server or Local Manager installation on each managed target.
+  **Traceability**: PRD-001-BR-006, PRD-001-C-003, PRD-001-C-004.
 
 ## Assumptions
 
@@ -241,6 +250,10 @@ PRD-001-C-001, FRD-001-C-001.
 - The secure-tunnel provider and tunnel termination details are owned by the
   secure-tunnel feature; this console preserves the local-network-only boundary
   and hands off remote access to that feature.
+- The console runs on one Local Manager controller. Managed targets do not
+  require Local Manager installed; adjacent features report which capabilities
+  are available through each target's supported, configured interfaces or
+  optional Local Manager installation.
 - Adjacent workflows may be unavailable during initial release; the console
   must identify unavailable destinations rather than creating their behavior.
 
