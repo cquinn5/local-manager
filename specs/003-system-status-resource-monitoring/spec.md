@@ -101,7 +101,8 @@ fields are distinct.
 
 **Acceptance Scenarios**:
 
-1. **Given** a workload has supported CPU or memory observations,
+1. **Given** a workload has supported CPU, memory, storage, or network
+   observations,
    **When** the operator reviews the workload, **Then** the console shows the
    available resource values with units and collection time.
 2. **Given** a workload resource field is not supported or inaccessible,
@@ -224,6 +225,21 @@ PRD-001-BR-006, PRD-001-C-003, PRD-001-C-007, PRD-001-C-008.
 - **FR-014**: The system MUST associate observations with stable enrolled-device
   membership and workload association where applicable.
   **Traceability**: FRD-003-D-001, FRD-003-D-002.
+- **FR-015**: The system MUST determine health using reachability and supported
+  interface evidence in the following priority: offline when the target is
+  unreachable, degraded when the target is reachable but reports degraded,
+  healthy when the target is reachable and reports healthy, and unknown when
+  neither reachability nor a supported health report establishes a definitive
+  state.
+  **Traceability**: FRD-003-R-001, FRD-003-BR-001.
+- **FR-016**: The system MUST support CPU, memory, storage, and network resource
+  observations for managed workloads when those fields are exposed by the
+  configured target interface, and MUST show unsupported fields as unavailable.
+  **Traceability**: FRD-003-R-003, FRD-003-D-003.
+- **FR-017**: The system MUST allow exactly one configured protocol or interface
+  family to be selected for each monitored target. Per-field availability MUST
+  be determined from that target interface and MAY differ by target.
+  **Traceability**: FRD-003-R-005, FRD-003-R-006, FRD-003-D-005.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -273,6 +289,10 @@ PRD-001-BR-006, PRD-001-C-003, PRD-001-C-007, PRD-001-C-008.
 
 - The initial status contract uses clear states of healthy, degraded,
   offline, and unknown, with unknown treated as unavailable rather than current.
+- Health combines reachability evidence with supported interface health:
+  unreachable targets are offline; reachable targets report degraded or healthy
+  according to interface evidence; unknown is used when definitive evidence is
+  unavailable.
 - Current, stale, and unavailable are user-facing freshness states; stale
   means collection time is known but exceeds the target freshness window.
 - The initial freshness window is 10 seconds for supported observations under
@@ -280,9 +300,10 @@ PRD-001-BR-006, PRD-001-C-003, PRD-001-C-007, PRD-001-C-008.
 - Resource units follow the supported target interface, while the console
   presents common units or percentage bases in a consistent and understandable
   way.
-- Initial workload monitoring reports supported workload CPU and memory usage;
-  storage and network workload fields may remain unavailable until a supported
-  interface provides them.
+- Initial workload monitoring reports supported workload CPU, memory, storage,
+  and network usage. Unsupported or inaccessible fields remain unavailable.
+- Each target is configured with one protocol or interface family for
+  monitoring. Supported fields can vary by target and interface capability.
 - Sampling frequency and target interface selection are implementation details,
   provided they satisfy the 10-second freshness target without unacceptable
   controller overhead.

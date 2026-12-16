@@ -32,3 +32,8 @@
 ## Notes
 
 - Items marked incomplete require spec updates before `/speckit-clarify` or `/speckit-plan`
+- Monitoring contract decisions resolved:
+  - Each target uses one configured protocol or interface family.
+  - Workload resource fields include CPU, memory, storage, and network.
+  - Health combines reachability and interface evidence: offline, degraded,
+    healthy, then unknown according to available evidence.
